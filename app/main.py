@@ -9,6 +9,7 @@ from starlette.responses import Response
 
 from . import evaluation
 from .approvals import decide
+from .security import require_api_key
 from .db import get_db, init_db
 from .models import Approval, CrmRecord, Lead, Run, Step
 from .service import run_lead
@@ -22,7 +23,8 @@ async def lifespan(app):
     yield
 
 
-app = FastAPI(title="DealPilot", description="Multi-agent AI sales operations", lifespan=lifespan)
+app = FastAPI(title="DealPilot", description="Multi-agent AI sales operations", lifespan=lifespan,
+              dependencies=[Depends(require_api_key)])
 
 
 class LeadIn(BaseModel):

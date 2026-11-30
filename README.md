@@ -1,7 +1,7 @@
 # DealPilot — Multi-Agent AI Sales Operations System
 
 [![CI](https://github.com/anushav-20/dealpilot/actions/workflows/ci.yml/badge.svg)](https://github.com/anushav-20/dealpilot/actions/workflows/ci.yml)
-![Tests](https://img.shields.io/badge/tests-5%20passing-brightgreen)
+![Tests](https://img.shields.io/badge/tests-8%20passing-brightgreen)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.11x-009688?logo=fastapi&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
@@ -141,7 +141,7 @@ curl localhost:8000/approvals
 curl -XPOST localhost:8000/approvals/1/decision -H 'content-type: application/json' -d '{"approve": true}'
 ```
 
-Interactive API docs are served at `http://localhost:8000/docs`.
+Interactive API docs are served at `http://localhost:8000/docs`. To require a key, start with `API_KEY=mysecret` and send `-H 'X-API-Key: mysecret'`.
 
 ## Scripts
 
@@ -167,7 +167,7 @@ tests               # Pytest suite
 
 ## Testing
 
-**5 automated tests** run in CI on every push and pull request.
+**8 automated tests** run in CI on every push and pull request.
 
 | Layer | Examples |
 | --- | --- |
@@ -176,6 +176,7 @@ tests               # Pytest suite
 | **Routing** | Unqualified leads skip outreach and proposal; missing data is flagged |
 | **Reliability** | Retry then success (3 attempts), permanent failure stops downstream agents |
 | **Evaluation** | Run summary endpoint and golden-set accuracy |
+| **Authentication** | Off by default; 401 for a missing or wrong key; `/health`, `/metrics` and docs stay public |
 
 ```bash
 pytest -q
@@ -188,7 +189,8 @@ Tests run fully offline against in-memory SQLite. External services (Claude, Hub
 - No external side effect (CRM write, email) happens without a stored human approval.
 - Secrets come from environment variables; none are committed.
 - Agent inputs and outputs are plain JSON, so every run can be audited from the `runs` and `steps` tables.
-- **Not included yet:** user authentication for reviewers, and real Gmail / HubSpot delivery (the approved actions are written to a local CRM mirror).
+- **API key authentication:** set `API_KEY` and every route except `/health`, `/metrics` and the docs requires an `X-API-Key` header (constant-time comparison). It is off by default for local development. In Swagger UI use the **Authorize** button.
+- **Not included yet:** per-reviewer accounts (approvals are not tied to a named user), and real Gmail / HubSpot delivery (the approved actions are written to a local CRM mirror).
 
 ## Configuration
 
@@ -197,6 +199,7 @@ All configuration is read from environment variables in `app/config.py`. Copy `.
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `DATABASE_URL` | `sqlite:///./dealpilot.db` | Database connection |
+| `API_KEY` | _(empty)_ | Empty = no authentication; set to require the `X-API-Key` header |
 | `ANTHROPIC_API_KEY` | _(empty)_ | Empty = deterministic agents |
 | `CLAUDE_MODEL` | `claude-sonnet-5-5` | Model used by the agents |
 | `HUBSPOT_TOKEN` | _(empty)_ | Reserved for the HubSpot executor |
@@ -213,7 +216,7 @@ All configuration is read from environment variables in `app/config.py`. Copy `.
 
 1. **Real executors** for approved actions: HubSpot API, Gmail API and Slack.
 2. **Pause and resume** with LangGraph checkpointing so approvals can be decided days later.
-3. **Reviewer authentication** and per-action permissions.
+3. **Per-reviewer accounts** and per-action permissions, so each approval records who made it.
 4. **LLM-as-judge evaluation** of email and proposal quality on a labelled set.
 5. **Cost budgets** per run with automatic stop.
 6. **Alembic migrations**.
