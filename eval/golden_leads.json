@@ -1,0 +1,347 @@
+[
+ {
+  "lead": {
+   "company": "CloudLedger",
+   "industry": "SaaS",
+   "employees": 200,
+   "funding_usd": 20000000.0,
+   "contact_title": "CTO",
+   "contact_name": "Alex Doe",
+   "contact_email": "alex@example.com",
+   "signals": [
+    "hiring 12 engineers",
+    "raised Series B"
+   ]
+  },
+  "expected_qualified": true
+ },
+ {
+  "lead": {
+   "company": "PayHarbor",
+   "industry": "Fintech",
+   "employees": 90,
+   "funding_usd": 25000000.0,
+   "contact_title": "VP Sales",
+   "contact_name": "Alex Doe",
+   "contact_email": "alex@example.com",
+   "signals": [
+    "raised Series B"
+   ]
+  },
+  "expected_qualified": true
+ },
+ {
+  "lead": {
+   "company": "Initech Consulting",
+   "industry": "Consulting",
+   "employees": 40,
+   "funding_usd": null,
+   "contact_title": "Director of Ops",
+   "contact_name": "Alex Doe",
+   "contact_email": "alex@example.com",
+   "signals": []
+  },
+  "expected_qualified": false
+ },
+ {
+  "lead": {
+   "company": "MediSync",
+   "industry": "Healthtech",
+   "employees": 300,
+   "funding_usd": 12000000.0,
+   "contact_title": "Head of Operations",
+   "contact_name": "Alex Doe",
+   "contact_email": "alex@example.com",
+   "signals": []
+  },
+  "expected_qualified": true
+ },
+ {
+  "lead": {
+   "company": "BigBox Retail",
+   "industry": "Retail",
+   "employees": 5000,
+   "funding_usd": null,
+   "contact_title": null,
+   "contact_name": null,
+   "contact_email": null,
+   "signals": []
+  },
+  "expected_qualified": false
+ },
+ {
+  "lead": {
+   "company": "TinyTools",
+   "industry": "SaaS",
+   "employees": 8,
+   "funding_usd": 1000000.0,
+   "contact_title": "Founder",
+   "contact_name": "Alex Doe",
+   "contact_email": "alex@example.com",
+   "signals": []
+  },
+  "expected_qualified": false
+ },
+ {
+  "lead": {
+   "company": "ShopSpark",
+   "industry": "Ecommerce",
+   "employees": 150,
+   "funding_usd": 6000000.0,
+   "contact_title": "Marketing Manager",
+   "contact_name": "Alex Doe",
+   "contact_email": "alex@example.com",
+   "signals": [
+    "visited pricing page"
+   ]
+  },
+  "expected_qualified": true
+ },
+ {
+  "lead": {
+   "company": "DataBridge",
+   "industry": "SaaS",
+   "employees": 400,
+   "funding_usd": null,
+   "contact_title": "CEO",
+   "contact_name": "Alex Doe",
+   "contact_email": "alex@example.com",
+   "signals": []
+  },
+  "expected_qualified": true
+ },
+ {
+  "lead": {
+   "company": "SteelWorks",
+   "industry": "Manufacturing",
+   "employees": 600,
+   "funding_usd": 30000000.0,
+   "contact_title": "CFO",
+   "contact_name": "Alex Doe",
+   "contact_email": "alex@example.com",
+   "signals": [
+    "hiring 20 operators",
+    "new plant announced"
+   ]
+  },
+  "expected_qualified": true
+ },
+ {
+  "lead": {
+   "company": "QuickPay",
+   "industry": "Fintech",
+   "employees": 30,
+   "funding_usd": 8000000.0,
+   "contact_title": "CEO",
+   "contact_name": "Alex Doe",
+   "contact_email": "alex@example.com",
+   "signals": [
+    "raised seed",
+    "hiring 6",
+    "pricing page visit"
+   ]
+  },
+  "expected_qualified": true
+ },
+ {
+  "lead": {
+   "company": "MegaSaaS",
+   "industry": "SaaS",
+   "employees": 1200,
+   "funding_usd": 200000000.0,
+   "contact_title": null,
+   "contact_name": null,
+   "contact_email": null,
+   "signals": []
+  },
+  "expected_qualified": true
+ },
+ {
+  "lead": {
+   "company": "BrightSchool",
+   "industry": "Education",
+   "employees": 100,
+   "funding_usd": null,
+   "contact_title": "Teacher",
+   "contact_name": "Alex Doe",
+   "contact_email": "alex@example.com",
+   "signals": []
+  },
+  "expected_qualified": false
+ },
+ {
+  "lead": {
+   "company": "CodeCraft",
+   "industry": "Software",
+   "employees": 75,
+   "funding_usd": null,
+   "contact_title": null,
+   "contact_name": null,
+   "contact_email": null,
+   "signals": [
+    "demo requested"
+   ]
+  },
+  "expected_qualified": true
+ },
+ {
+  "lead": {
+   "company": "PixelAgency",
+   "industry": "Marketing",
+   "employees": 60,
+   "funding_usd": 2000000.0,
+   "contact_title": "Owner",
+   "contact_name": "Alex Doe",
+   "contact_email": "alex@example.com",
+   "signals": []
+  },
+  "expected_qualified": false
+ },
+ {
+  "lead": {
+   "company": "NanoHealth",
+   "industry": "Healthtech",
+   "employees": 5,
+   "funding_usd": 50000000.0,
+   "contact_title": null,
+   "contact_name": null,
+   "contact_email": null,
+   "signals": []
+  },
+  "expected_qualified": false
+ },
+ {
+  "lead": {
+   "company": "GlobalSoft",
+   "industry": "SaaS",
+   "employees": 2500,
+   "funding_usd": 500000000.0,
+   "contact_title": "VP Engineering",
+   "contact_name": "Alex Doe",
+   "contact_email": "alex@example.com",
+   "signals": [
+    "hiring 40",
+    "RFP published",
+    "pricing page visit"
+   ]
+  },
+  "expected_qualified": true
+ },
+ {
+  "lead": {
+   "company": "FreightFlow",
+   "industry": "Logistics",
+   "employees": 250,
+   "funding_usd": 15000000.0,
+   "contact_title": "Director of IT",
+   "contact_name": "Alex Doe",
+   "contact_email": "alex@example.com",
+   "signals": [
+    "hiring 5"
+   ]
+  },
+  "expected_qualified": false
+ },
+ {
+  "lead": {
+   "company": "BankLite",
+   "industry": "Fintech",
+   "employees": 500,
+   "funding_usd": null,
+   "contact_title": "Intern",
+   "contact_name": "Alex Doe",
+   "contact_email": "alex@example.com",
+   "signals": []
+  },
+  "expected_qualified": false
+ },
+ {
+  "lead": {
+   "company": "GrowthMart",
+   "industry": "Ecommerce",
+   "employees": 60,
+   "funding_usd": 3000000.0,
+   "contact_title": "Head of Growth",
+   "contact_name": "Alex Doe",
+   "contact_email": "alex@example.com",
+   "signals": [
+    "hiring 8",
+    "asked for pricing"
+   ]
+  },
+  "expected_qualified": true
+ },
+ {
+  "lead": {
+   "company": "HelpingHands",
+   "industry": "Nonprofit",
+   "employees": 300,
+   "funding_usd": null,
+   "contact_title": "Program Director",
+   "contact_name": "Alex Doe",
+   "contact_email": "alex@example.com",
+   "signals": []
+  },
+  "expected_qualified": false
+ },
+ {
+  "lead": {
+   "company": "SoloStack",
+   "industry": "SaaS",
+   "employees": 20,
+   "funding_usd": null,
+   "contact_title": "CTO",
+   "contact_name": "Alex Doe",
+   "contact_email": "alex@example.com",
+   "signals": []
+  },
+  "expected_qualified": false
+ },
+ {
+  "lead": {
+   "company": "VitalCare",
+   "industry": "Healthtech",
+   "employees": 80,
+   "funding_usd": 9000000.0,
+   "contact_title": null,
+   "contact_name": null,
+   "contact_email": null,
+   "signals": [
+    "hiring 10",
+    "raised Series A"
+   ]
+  },
+  "expected_qualified": true
+ },
+ {
+  "lead": {
+   "company": "StyleHub",
+   "industry": "Retail",
+   "employees": 400,
+   "funding_usd": 10000000.0,
+   "contact_title": "VP Operations",
+   "contact_name": "Alex Doe",
+   "contact_email": "alex@example.com",
+   "signals": [
+    "hiring 15"
+   ]
+  },
+  "expected_qualified": false
+ },
+ {
+  "lead": {
+   "company": "Advisors LLC",
+   "industry": "Consulting",
+   "employees": 150,
+   "funding_usd": null,
+   "contact_title": "CEO",
+   "contact_name": "Alex Doe",
+   "contact_email": "alex@example.com",
+   "signals": [
+    "hiring 4",
+    "downloaded whitepaper"
+   ]
+  },
+  "expected_qualified": false
+ }
+]

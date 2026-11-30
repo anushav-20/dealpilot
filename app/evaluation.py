@@ -25,14 +25,32 @@ def summary(db: Session) -> dict:
             "human_approval_rate": round(decided.get("executed", 0) / acted, 3) if acted else None}
 
 
+def load_golden(path: str = "eval/golden_leads.json") -> list[dict]:
+    import json
+
+    with open(path) as f:
+        return json.load(f)
+
+
 def evaluate_qualification(cases: list[dict]) -> dict:
     """cases: [{lead: {...}, expected_qualified: bool}] -> accuracy/precision/recall of the Qualification agent."""
     tp = fp = fn = tn = 0
+    mismatches = []
     for c in cases:
         research = research_agent(c["lead"]).output
-        pred = score_lead(c["lead"], research)[0] >= QUALIFY_THRESHOLD
+        score = score_lead(c["lead"], research)[0]
+        pred = score >= QUALIFY_THRESHOLD
         exp = c["expected_qualified"]
         tp += pred and exp; fp += pred and not exp; fn += (not pred) and exp; tn += (not pred) and not exp
+        if pred != exp:
+            mismatches.append({"company": c["lead"]["company"], "score": score, "expected": exp, "predicted": pred})
     n = len(cases) or 1
-    return {"accuracy": round((tp + tn) / n, 3), "precision": tp / (tp + fp) if tp + fp else None,
-            "recall": tp / (tp + fn) if tp + fn else None, "n": len(cases)}
+    return {"accuracy": round((tp + tn) / n, 3), "precision": round(tp / (tp + fp), 3) if tp + fp else None,
+            "recall": round(tp / (tp + fn), 3) if tp + fn else None, "n": len(cases),
+            "confusion": {"tp": tp, "fp": fp, "fn": fn, "tn": tn}, "mismatches": mismatches}
+
+
+if __name__ == "__main__":
+    import json
+
+    print(json.dumps(evaluate_qualification(load_golden()), indent=2))

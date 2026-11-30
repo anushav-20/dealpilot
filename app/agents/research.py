@@ -1,5 +1,20 @@
+from pydantic import BaseModel, Field, ValidationError
+
 from ..claude import ask_json
 from .base import AgentResult
+
+class DecisionMaker(BaseModel):
+    name: str
+    title: str | None = None
+    is_decision_maker: bool = True
+
+
+class ResearchOut(BaseModel):
+    """Contract for the Research agent's output; invalid model output is discarded in favour of the heuristic."""
+    summary: str = Field(min_length=1, max_length=1000)
+    pain_points: list[str] = Field(default_factory=list, max_length=10)
+    decision_makers: list[DecisionMaker] = Field(default_factory=list, max_length=20)
+
 
 DM = ("chief", "cto", "ceo", "cfo", "vp", "head of", "director", "founder")
 
@@ -8,7 +23,11 @@ def research_agent(lead: dict) -> AgentResult:
     out, usage = ask_json(
         "You are a B2B research analyst. Return keys: summary, pain_points (list), decision_makers (list of {name,title}).",
         str(lead))
-    if not out or "summary" not in out:
+    try:
+        out = ResearchOut.model_validate(out).model_dump() if out else None
+    except ValidationError:
+        out = None
+    if not out:
         dms = []
         if lead.get("contact_name"):
             dms.append({"name": lead["contact_name"], "title": lead.get("contact_title"),

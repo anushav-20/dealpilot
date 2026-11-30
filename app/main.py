@@ -9,6 +9,7 @@ from starlette.responses import Response
 
 from . import evaluation
 from .approvals import decide
+from .executors import Executors, from_settings
 from .security import require_api_key
 from .db import get_db, init_db
 from .models import Approval, CrmRecord, Lead, Run, Step
@@ -41,6 +42,7 @@ class LeadIn(BaseModel):
 
 class Decision(BaseModel):
     approve: bool
+    reviewer: str | None = None
     note: str | None = None
     edited: dict | None = None
 
@@ -63,12 +65,16 @@ def create_lead(body: LeadIn, db: Session = Depends(get_db)):
     return {"id": lead.id}
 
 
+def get_executors() -> Executors:
+    return from_settings()
+
+
 @app.post("/leads/{lead_id}/run")
-def trigger(lead_id: int, db: Session = Depends(get_db)):
+def trigger(lead_id: int, db: Session = Depends(get_db), ex: Executors = Depends(get_executors)):
     lead = db.get(Lead, lead_id)
     if not lead:
         raise HTTPException(404, "lead not found")
-    run = run_lead(db, lead)
+    run = run_lead(db, lead, notifier=ex.slack)
     RUNS.labels(run.status).inc()
     return {"run_id": run.id, "status": run.status, "state": run.state}
 
@@ -86,20 +92,21 @@ def get_run(run_id: int, db: Session = Depends(get_db)):
 
 @app.get("/approvals")
 def approvals(status: str = "pending", db: Session = Depends(get_db)):
-    return [{"id": a.id, "run_id": a.run_id, "action": a.action, "payload": a.payload, "status": a.status}
+    return [{"id": a.id, "run_id": a.run_id, "action": a.action, "payload": a.payload, "status": a.status,
+             "reviewer": a.reviewer, "error": a.error}
             for a in db.scalars(select(Approval).where(Approval.status == status).order_by(Approval.id))]
 
 
 @app.post("/approvals/{approval_id}/decision")
-def decision(approval_id: int, d: Decision, db: Session = Depends(get_db)):
+def decision(approval_id: int, d: Decision, db: Session = Depends(get_db), ex: Executors = Depends(get_executors)):
     ap = db.get(Approval, approval_id)
     if not ap:
         raise HTTPException(404, "approval not found")
     try:
-        decide(db, ap, d.approve, d.note, d.edited)
+        decide(db, ap, d.approve, d.note, d.edited, d.reviewer, ex)
     except ValueError as e:
         raise HTTPException(409, str(e))
-    return {"status": ap.status}
+    return {"status": ap.status, "error": ap.error}
 
 
 @app.get("/leads/{lead_id}/crm")

@@ -12,12 +12,16 @@ def usage_cost(inp: int, out: int) -> float:
     return round((inp * PRICE[0] + out * PRICE[1]) / 1_000_000, 6)
 
 
+def _client():
+    import anthropic
+
+    return anthropic.Anthropic(api_key=settings.anthropic_api_key)
+
+
 def ask(system: str, prompt: str, max_tokens: int = 900) -> tuple[str | None, dict]:
     if not settings.anthropic_api_key:
         return None, {"input_tokens": 0, "output_tokens": 0}
-    import anthropic
-
-    msg = anthropic.Anthropic(api_key=settings.anthropic_api_key).messages.create(
+    msg = _client().messages.create(
         model=settings.claude_model, max_tokens=max_tokens, system=system,
         messages=[{"role": "user", "content": prompt}])
     text = "".join(b.text for b in msg.content if b.type == "text")
