@@ -30,6 +30,7 @@ DealPilot is a team of specialised AI agents that do the repetitive work of a sa
 ## Contents
 
 - [Why I built this](#why-i-built-this)
+- [Screenshots](#screenshots)
 - [Features](#features)
 - [How it works (diagrams)](#how-it-works)
 - [Quick start](#quick-start)
@@ -51,6 +52,22 @@ I built DealPilot to show agents that are more than a chatbot: several agents wi
 - **Human oversight:** nothing is written to the CRM or sent as email before approval, and reviewers can edit a draft before approving.
 - **Deterministic core:** the qualification score is computed by code, and Claude only explains it, so results are stable and testable.
 - **Measured:** tokens, cost, retries and approval rate are all recorded.
+
+## Screenshots
+
+These are real screenshots of the running API: Swagger UI (`/docs`) calling the endpoints against seeded demo data (Claude is not configured, so AI fields come from the built-in fallbacks).
+
+| API overview (Swagger UI) | Multi-agent run (LangGraph) |
+| --- | --- |
+| ![API overview (Swagger UI)](docs/screenshots/api-overview.webp) | ![Multi-agent run (LangGraph)](docs/screenshots/agent-run.webp) |
+
+| Pending human approvals | Approve with an edit |
+| --- | --- |
+| ![Pending human approvals](docs/screenshots/pending-approvals.webp) | ![Approve with an edit](docs/screenshots/approve-edit.webp) |
+
+| CRM record after approval | Agent evaluation: tokens, cost, completion |
+| --- | --- |
+| ![CRM record after approval](docs/screenshots/crm-outbox.webp) | ![Agent evaluation: tokens, cost, completion](docs/screenshots/evaluation.webp) |
 
 ## Features
 
