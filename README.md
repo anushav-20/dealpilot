@@ -204,6 +204,24 @@ app/main.py             # FastAPI routes
 tests                   # Pytest suite (Postgres test in `tests/test_postgres.py`)
 ```
 
+## Architecture
+
+- `app/graph.py`: LangGraph orchestration with retry and metering
+- `app/agents/`: Research, qualification, outreach, proposal and CRM agents
+- `app/agents/base.py`: Result type and retry helper
+- `app/approvals.py`: Approval creation, decisions, execution and failure handling
+- `app/executors.py`: HubSpot, Gmail and Slack executors
+- `app/service.py`: Runs a lead through the graph
+- `app/evaluation.py`: Run statistics and golden-set evaluation
+- `eval/golden_leads.json`: 24 labelled leads
+- `app/claude.py`: Claude wrapper with token and cost reporting
+- `app/tasks.py`: Celery task
+- `app/security.py`: API-key authentication
+- `app/main.py`: FastAPI routes
+- `tests`: Pytest suite (Postgres test in `tests/test_postgres.py`)
+
+More detail, including the reasoning behind the main choices, is in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and [`docs/DECISIONS.md`](docs/DECISIONS.md).
+
 ## Testing
 
 **18 automated tests**: 17 run in the main CI job, 1 needs PostgreSQL, each in its own CI job.
@@ -272,6 +290,12 @@ All configuration is read from environment variables in `app/config.py`. Copy `.
 - **AWS:** the same image runs on ECS Fargate or App Runner. Use RDS PostgreSQL for `DATABASE_URL` and ElastiCache Redis for `REDIS_URL`, and run the worker as a second service from the same image.
 - **Monitoring:** Prometheus scrapes `/metrics` (see `monitoring/prometheus.yml`); add it as a Grafana data source.
 - **CI:** `.github/workflows/ci.yml` runs the tests and builds the Docker image.
+
+## Extending the project
+
+- **New agent:** add a module under `app/agents/` (return the shared `Result` type from `app/agents/base.py`) and wire it into the graph in `app/graph.py`.
+- **New action target:** add an executor in `app/executors.py`; it runs only after an approval is granted (`app/approvals.py`).
+- **Measure a change:** add labelled leads to `eval/golden_leads.json` and re-run the evaluation in `app/evaluation.py`.
 
 ## Future improvements
 
